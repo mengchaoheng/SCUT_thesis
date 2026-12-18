@@ -24,31 +24,53 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 ## 预备工作
 
-> **Note:** 本模板不再利用Lyx，直接使用TeXstudio或者vscode进行编辑，这类似IDE。vscode的一些使用技巧以及快捷键可参考其他教程(百度vscode latex)，这里仅仅给出配置文件`settings_files/settings.json`。详情移步[讨论区](https://github.com/mengchaoheng/SCUT_thesis/discussions)的[vscode配置](https://github.com/mengchaoheng/SCUT_thesis/discussions/6)。有什么问题都可以在讨论区交流。
+模板已提供 [VS Code 项目配置](.vscode/settings.json)，无需将配置复制到用户设置。已有用户可保留其他项目需要的全局设置。更多使用经验见 [VS Code 配置讨论](https://github.com/mengchaoheng/SCUT_thesis/discussions/6)。
 
 使用之前可先阅读本文模板编译后生成的使用说明[scutthesis.pdf](https://github.com/mengchaoheng/SCUT_thesis/blob/master/scutthesis.pdf)文件、并有选择性地阅读[《一份（不太）简短的LATEX 2ε 介绍》](https://github.com/CTeX-org/lshort-zh-cn.git) 入门。还可以阅读[tutorial](https://github.com/mengchaoheng/SCUT_thesis/tree/master/tutorial)里的`scutthesis说明.pdf`文件，这是旧模板的文件，可以参考旧模板的东西。
 
-若不使用在线编译overleaf，则编译之前需要先安装[texlive](https://www.tug.org/texlive/)，找到对应系统（Linux，win，macOS）的版本。注意macOS是MacTeX。
+本地编译请安装 [TeX Live](https://www.tug.org/texlive/)（macOS 可安装 MacTeX），确保终端能找到 `latexmk`、`xelatex` 和 `biber`。使用 Overleaf 无需本地安装。
 
-## 快速使用：
+## 快速使用
 
-编译`scutthesis.tex`文件，生成论文pdf文件即`scutthesis.pdf`，共有四种方法，任选其一：
+主文件为 `scutthesis.tex`。选择以下任一方式编译即可生成 `scutthesis.pdf`。
 
-1.使用VSCode, 详情参考[讨论区vscode配置](https://github.com/mengchaoheng/SCUT_thesis/discussions/6)，也可以参考[zhuohoudeputao](https://github.com/zhuohoudeputao)做的[环境配置视频](hihihttps://www.bilibili.com/video/BV1jT4y1e7QT)。基本思路为安装LaTeX Workshop插件，在`settings.json`中修改相关字段为`settings_files/settings.json`中的值。以前就有在使用vscode的同学需要把该`settings.json`文件的部分内容添加到自己的.json文件。第一次使用vscode的同学直接覆盖就行。在vscode配置使用xelatexmk进行编译，基本步骤为先点击（激活）要编译的某个.tex文件界面，此时最左侧会出现`TeX`工具栏，点击工具栏后，展开`Build LaTeX project`（`构建LaTeX项目`），点击里面的xelatexmk编译链（也可以尝试`xelatex -> biber -> xelatex*2`，其他编译链/配方则提供给有其他需求的同学使用，通常不需要关心），下方编译标志由转圈变成打勾后，然后`View LaTeX PDF`即可查看pdf文件。注意一定要先点击激活要编译的文件，再去点编译，否则识别不到。`settings.json`文件可以自定义配置，若不喜欢保存自动编译，可以改为手动，第一次编译过后会记住上次编译选项，此时只需要点击`构建LaTeX项目`即可（省略展开`Build LaTeX project`这一步骤）。（2022年起添加的方法，建议有编程基础、追求效率的同学使用）
+### VS Code 与 LaTeX Workshop
 
-2.使用TeXstudio，首次编译建议从主文件`scutthesis.tex`开始编译，首先在`TeXstudio的Options->Configure TeXstudio->build`中，编译器(Dufault Compiler)选择`XeLaTeX`，默认文献工具(Default Bibliography Tool)选`Biber`，构建并查看（build & view） 按照`scutthesis.pdf`中的图2-1进行设置（点击右侧扳手符号进行设置，分别选择`recompile-bibliography`、`Default compiler`、`Default Viewer`并点add到右侧栏中），也可以使用默认的Compile & View，只不过此时不会自动更新参考文献著录。(模板最初使用的编辑器，建议喜欢本地编辑、平时较少倒腾电脑、较少编程、追求稳定的同学使用)
+1. 安装 LaTeX Workshop 插件，使用“文件 → 打开文件夹”打开包含 `scutthesis.tex` 的模板根目录，确保 VS Code 能加载 [.vscode/settings.json](.vscode/settings.json)。
+2. 打开 `scutthesis.tex`，在 TeX 侧栏选择 `Build LaTeX project`，默认编译方案为 `XeLaTeX + Biber (latexmk)`。完成后选择 `View LaTeX PDF`。
+3. 保存 TeX 文件时会自动编译。若只想手动编译，将项目设置中的 `latex-workshop.latex.autoBuild.run` 改为 `never`。
 
-3.使用编译脚本`all.bat`，记得关掉生成的pdf文档再双击`all.bat`。双击`clean.bat`删除临时文件。（此方法仅支持win，且多年未维护，但维护起来应该很简单，记事本打开`all.bat`编辑一下命令即可，具体命令可百度）
+在 TeX 编辑器中右键可编译项目或从光标位置跳转到 PDF 对应位置。在内置 PDF 查看器中双击正文可跳回源文件。
 
-4.使用overleaf，只需要在overleaf网页设置为XeLaTeX的编译方式即可。推荐无编程基础、不喜欢GitHub且能接受在线编辑的同学使用（虽然作者较少更新此版本，但除非重大更改，现版本是一定可以用的）。注意，现在overleaf免费版很可能无法编译大论文这么大的文件。overleaf又可以分为三种操作方法，选择你觉得最顺手的：
+如果同一个 VS Code 窗口中添加了多个根文件夹，双击反查和右键菜单这两项窗口级设置需要写入 `.code-workspace` 的 `settings` 中。也可以单独打开模板根目录，直接使用项目配置。
 
-1)直接在overleaf网页导入，模板地址在[SCUT_overleaf](https://www.overleaf.com/latex/templates/scut-thesis/bgybznvkjdfx)，更多使用说明参考[overleaf文档](https://www.overleaf.com/learn)。（显然对无编程基础的同学最友好）
+### 脚本或终端
 
-2)当然也可以在命令行窗口运行 `git clone https://github.com/mengchaoheng/SCUT_thesis.git` 得到本项目后切换到 `overleaf` 分支。将文件导入到overleaf，如果文件太大就删除.git文件等隐藏文件。（适合于希望参与开发、完善overleaf版本的同学）
+Windows 下双击 `all.bat`，macOS 下双击 `all.command`。若 PDF 查看器锁定了输出文件，请先关闭该文件。各平台也可以在模板根目录运行以下命令。
 
-3)还可以在本页面将master branch改为选择overleaf分支后在download本项目等.zip文件，然后上传overleaf。
+```bash
+latexmk -xelatex -synctex=1 scutthesis.tex
+```
 
-> **Note:** 实际上前三种方法都依赖于安装的texlive，可以在终端（win,macos,linux任一系统都一样）输入命令行`tex -v`测试编译环境是否正确安装，`xelatex`引擎编译则运行`xelatex scutthesis.tex`。只是不同方法在不同的地方调用这些命令，也因此vscode需要写配置文件，TeXstudio已经做好GUI图形用户界面，直接选配即可，而编译脚本`all.bat`则是直接写出要执行的tex命令。使用overleaf是有网站已经部署好的远程编译环境，因此不需要本地安装。有编程基础的同学可以很容易对任一系统写一个编译脚本，甚至只需要在终端使用几条命令就可以编译。
+### 编译输出与清理
+
+以上本地编译方式都通过 `latexmk` 读取 [.latexmkrc](.latexmkrc)，按需运行 XeLaTeX 和 Biber。建议使用 `latexmk` 4.75 或更新版本，可运行 `latexmk -v` 查看版本。
+
+| 输出位置 | 用途 |
+| --- | --- |
+| `scutthesis.pdf` | 根目录下的论文 PDF |
+| `scutthesis.synctex.gz` | 记录源码和 PDF 之间的位置映射，与 PDF 放在一起供编辑器双向跳转 |
+| `build/` | 存放编译日志、参考文献和目录等辅助文件，保留这些文件可加快增量编译 |
+| `build/chapter/` | 存放各章节的 `.aux` 文件 |
+
+项目设置中的 `latex-workshop.latex.outDir` 和 `latex-workshop.latex.auxDir` 分别告诉插件到哪里查找 PDF 和辅助文件。旧版 `latexmk` 回退到原有目录布局或直接调用 XeLaTeX 时，辅助文件可能生成在源文件旁，此时请将 `latex-workshop.latex.auxDir` 改为 `%DIR%`。
+
+Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthesis.tex`，可清理辅助文件并保留 PDF。若需要完全重建，先停止编译，再删除仅存放编译产物的 `build/` 目录并重新编译。`latexmk -c` 可能保留 `.bbl` 文件。
+
+### TeXstudio 与 Overleaf
+
+- **TeXstudio** 可继续使用原有编译流程。在 `Options → Configure TeXstudio → Build` 中选择 XeLaTeX 和 Biber，按模板说明书 `scutthesis.pdf` 图 2-1 配置构建命令。直接调用 XeLaTeX 时不会读取 `.latexmkrc`。
+- **Overleaf** 可直接使用 [在线模板](https://www.overleaf.com/latex/templates/scut-thesis/bgybznvkjdfx)，也可以下载 [overleaf 分支](https://github.com/mengchaoheng/SCUT_thesis/tree/overleaf) 的 ZIP 文件后导入。将编译器设为 XeLaTeX。
 
 > **Note:** 封面需要用微软的word打开另存为pdf，不能使用wps（暂时不明原因报错）。
 
@@ -101,9 +123,9 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 2.和参考文献有关的错误，记住一定检查好bib文件，而bib文件来源于参考文献管理软件如本文推荐的zotero，又或者来源于自己手动建立的文件。一定要设置好导出选项以及格式，同时要设置好编译选项biber(区别于常见的bibtex)。
 
-3.编译器问题，和第二条一样，使用TeXstudio的话，一定要在`Options->Configure TeXstudio->build`中设置好；使用vscode的话，记得按照[讨论区](https://github.com/mengchaoheng/SCUT_thesis/discussions)设置好vscode编译的配置文件`settings.json`。记住千万不能使用中文路经，也不能时刻开启网盘同步（防止编译时网盘也在读取文件同步，会报错）。一定要打开`scutthesis.tex`文件，选中其使vscode界面位于该文件，才能编译。有时vscode不能加载环境变量，需要从终端启动`code .`。
+3.编译器问题，使用 TeXstudio 时请检查 `Options -> Configure TeXstudio -> Build`。使用 VS Code 时，请确认打开了项目根目录并选中了 `scutthesis.tex`。若找不到编译命令，可从终端运行 `code .`。若遇到路径或文件占用问题，可尝试使用纯英文路径并暂停网盘同步。
 
-4.其他问题，关掉生成的PDF，清除所有中间文件再编译一次看看。如win系统双击`clean.bat`文件。或使用TeXstudio的话，点击`Tools->Clean Auxiliary files`。或者vscode位于编译选项上方的清除按钮。
+4.其他问题，关闭正在查看的 PDF，按照上文“编译输出与清理”清理辅助文件后重新编译。TeXstudio 用户也可选择 `Tools -> Clean Auxiliary Files`。
 
 确保以上几方面没问题的话，基本就可以愉快的写论文了。
 
