@@ -32,6 +32,8 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 ## 模板资源
 
+[研究生院学位申请通用文件](https://www2.scut.edu.cn/graduate/xwsq/list2.htm)提供[撰写规范（2022 年 11 月修订）](resources/guidelines/华南理工大学研究生学位论文撰写规范（2022年11月修订）.doc)、[单盲评审模板](resources/guidelines/单盲评审学位论文模板.docx)和[双盲评审模板](resources/guidelines/双盲评审学位论文模板.docx)。提交前请核对研究生院及所在学院的最新要求。
+
 | 目录 | 内容与用途 |
 | --- | --- |
 | [guidelines](resources/guidelines/) | 学校原始文件，旧版资料存放在 `archive/`。编译时使用的封面仍放在 [cover_file](cover_file/) |
