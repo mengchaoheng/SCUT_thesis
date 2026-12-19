@@ -38,7 +38,7 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 | --- | --- |
 | [guidelines](resources/guidelines/) | 学校原始文件，旧版资料存放在 `archive/`。编译时使用的封面仍放在 [cover_file](cover_file/) |
 | [standards](resources/standards/) | 模板采用的 GB/T 7714—2015 参考文献著录规则 |
-| [fonts](resources/fonts/) | 中文字体 |
+| [fonts](resources/fonts/) | 中文字体和 macOS 安装脚本 |
 | [tutorials](resources/tutorials/) | LaTeX 中英文入门教程和旧版模板说明 |
 | [package_docs](resources/package_docs/) | 参考文献、列表和标题等宏包文档 |
 | [math_fonts](resources/math_fonts/) | 数学字体的独立测试文件及排版效果对照 |
@@ -47,6 +47,8 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 ### 字体检查与安装
 
 [文档类](scutthesis.cls)使用 SimSun、SimHei、KaiTi_GB2312、FangSong_GB2312 和 Times New Roman。请使用有权使用的字体。Windows 可右键安装缺少的中文字体，Linux 可将字体复制到 `~/.local/share/fonts/` 后运行 `fc-cache -f`。
+
+macOS 可在项目根目录运行 `./resources/fonts/install_fonts.command --check` 检查字体。双击脚本可安装缺少的中文字体，已有同名文件不会被覆盖。安装后请重启编辑器。
 
 Times New Roman 请使用系统提供或自行授权安装的版本。原仓库同名文件的字体族为 Caribbean Island，现仅在 `resources/fonts/legacy/` 中保留以兼容原有 CI 环境。请勿将其作为 Times New Roman 安装。
 
