@@ -30,6 +30,24 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 本地编译请安装 [TeX Live](https://www.tug.org/texlive/)（macOS 可安装 MacTeX），确保终端能找到 `latexmk`、`xelatex` 和 `biber`。使用 Overleaf 无需本地安装。
 
+## 模板资源
+
+| 目录 | 内容与用途 |
+| --- | --- |
+| [guidelines](resources/guidelines/) | 学校原始文件，旧版资料存放在 `archive/`。编译时使用的封面仍放在 [cover_file](cover_file/) |
+| [standards](resources/standards/) | 模板采用的 GB/T 7714—2015 参考文献著录规则 |
+| [fonts](resources/fonts/) | 中文字体 |
+| [tutorials](resources/tutorials/) | LaTeX 中英文入门教程和旧版模板说明 |
+| [package_docs](resources/package_docs/) | 参考文献、列表和标题等宏包文档 |
+| [math_fonts](resources/math_fonts/) | 数学字体的独立测试文件及排版效果对照 |
+| [matlab_plots](resources/matlab_plots/) | 绘图脚本、数据及导出示例。在 MATLAB 中将该目录设为当前文件夹后运行 `ICGNC2020plot.m` |
+
+### 字体检查与安装
+
+[文档类](scutthesis.cls)使用 SimSun、SimHei、KaiTi_GB2312、FangSong_GB2312 和 Times New Roman。请使用有权使用的字体。Windows 可右键安装缺少的中文字体，Linux 可将字体复制到 `~/.local/share/fonts/` 后运行 `fc-cache -f`。
+
+Times New Roman 请使用系统提供或自行授权安装的版本。原仓库同名文件的字体族为 Caribbean Island，现仅在 `resources/fonts/legacy/` 中保留以兼容原有 CI 环境。请勿将其作为 Times New Roman 安装。
+
 ## 快速使用
 
 主文件为 `scutthesis.tex`。选择以下任一方式编译即可生成 `scutthesis.pdf`。
@@ -117,7 +135,7 @@ Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthes
 
 ## 常见报错解决思路：
 
-编译时如果提示缺乏字体，请安装[resources/fonts](resources/fonts/)里面的字体（win右键安装即可；mac参考官方字体安装教程；linux下类似，需要自行百度）。此外，目前遇到的导致错误的原因大都是以下三种：
+编译时如提示缺少字体，请先查看[字体检查与安装](#字体检查与安装)。其他常见问题如下。
 
 1.语法错误，这种借助百度、谷歌很容易解决，按照latex的规范去写就好。
 
