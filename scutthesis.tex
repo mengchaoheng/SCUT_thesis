@@ -72,8 +72,11 @@
 	\institute{华南理工大学}	
 	\date{2025年1月6日}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\maketitle	
+	% 封面不参与正文页码跳转，避免与正文第 1 页等页面共用 PDF 锚点。
+	\hypersetup{pageanchor=false}
+	\maketitle
 	\frontmatter	%此后为罗马数字页码，页面类型为plain
+	\hypersetup{pageanchor=true}
 	\include{chapter/abstract} % 中英文摘要
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% 目录、表格目录、插图目录这几个字本身的大纲级别是一级的，即和章名有相同的字号字体。目录表的内容通过titletoc宏包在。cls文件设置了。
@@ -126,6 +129,8 @@
 	\addcontentsline{toc}{chapter}{参考文献}	%目录中添加参考文献
 	\printbibliography	% 参考文献著录
  	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% 附录重新使用章号 1、2 等，仅为 PDF 跳转目标加前缀，保留印刷编号。
+	\renewcommand*{\theHchapter}{appendix.\arabic{chapter}}
  	% 只有一个附录
 % 	\include{chapter/appendix}
  	% 有多个附录
