@@ -26,7 +26,7 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 模板已提供 [VS Code 项目配置](.vscode/settings.json)，无需将配置复制到用户设置。已有用户可保留其他项目需要的全局设置。更多使用经验见 [VS Code 配置讨论](https://github.com/mengchaoheng/SCUT_thesis/discussions/6)。
 
-使用之前可先阅读本文模板编译后生成的使用说明[scutthesis.pdf](https://github.com/mengchaoheng/SCUT_thesis/blob/master/scutthesis.pdf)文件、并有选择性地阅读[《一份（不太）简短的LATEX 2ε 介绍》](https://github.com/CTeX-org/lshort-zh-cn.git) 入门。还可以阅读[tutorial](https://github.com/mengchaoheng/SCUT_thesis/tree/master/tutorial)里的`scutthesis说明.pdf`文件，这是旧模板的文件，可以参考旧模板的东西。
+使用之前可先阅读本文模板编译后生成的使用说明[scutthesis.pdf](https://github.com/mengchaoheng/SCUT_thesis/blob/master/scutthesis.pdf)文件、并有选择性地阅读[《一份（不太）简短的LATEX 2ε 介绍》](https://github.com/CTeX-org/lshort-zh-cn.git) 入门。还可以阅读[教程目录](settings_files/tutorials/)里的`scutthesis说明.pdf`文件，这是旧模板的文件，可以参考旧模板的东西。
 
 本地编译请安装 [TeX Live](https://www.tug.org/texlive/)（macOS 可安装 MacTeX），确保终端能找到 `latexmk`、`xelatex` 和 `biber`。使用 Overleaf 无需本地安装。
 
