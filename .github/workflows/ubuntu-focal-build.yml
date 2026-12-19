@@ -15,7 +15,7 @@ on:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
+  # Preserve the historical CI font set. legacy/ is for build compatibility only.
   build-on-texlive-latest:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
@@ -24,9 +24,9 @@ jobs:
       - name: Install fonts
         run: |
             mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
+            cp settings_files/fonts/simhei.ttf ~/.fonts
+            cp settings_files/fonts/simsun.ttc ~/.fonts
+            cp settings_files/fonts/legacy/Times-New-Roman.ttf ~/.fonts
             fc-cache -vf
       - name: Build PDF
         run: |
@@ -39,9 +39,9 @@ jobs:
       - name: Install fonts
         run: |
             mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
+            cp settings_files/fonts/simhei.ttf ~/.fonts
+            cp settings_files/fonts/simsun.ttc ~/.fonts
+            cp settings_files/fonts/legacy/Times-New-Roman.ttf ~/.fonts
             fc-cache -vf
       - name: Build PDF
         run: |
@@ -54,9 +54,9 @@ jobs:
       - name: Install fonts
         run: |
             mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
+            cp settings_files/fonts/simhei.ttf ~/.fonts
+            cp settings_files/fonts/simsun.ttc ~/.fonts
+            cp settings_files/fonts/legacy/Times-New-Roman.ttf ~/.fonts
             fc-cache -vf
       - name: Build PDF
         run: |
@@ -69,9 +69,9 @@ jobs:
       - name: Install fonts
         run: |
             mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
+            cp settings_files/fonts/simhei.ttf ~/.fonts
+            cp settings_files/fonts/simsun.ttc ~/.fonts
+            cp settings_files/fonts/legacy/Times-New-Roman.ttf ~/.fonts
             fc-cache -vf
       - name: Build PDF
         run: |
