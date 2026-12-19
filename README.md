@@ -50,7 +50,7 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 | --- | --- |
 | [guidelines](resources/guidelines/) | 学校原始文件，旧版资料存放在 `archive/`。编译时使用的封面仍放在 [cover_file](cover_file/) |
 | [standards](resources/standards/) | 模板采用的 GB/T 7714—2015 参考文献著录规则 |
-| [fonts](resources/fonts/) | 中文字体和 macOS 安装脚本 |
+| [fonts](resources/fonts/) | 中文字体和 Windows、macOS 安装脚本 |
 | [tutorials](resources/tutorials/) | LaTeX 中英文入门教程和旧版模板说明 |
 | [package_docs](resources/package_docs/) | 参考文献、列表和标题等宏包文档 |
 | [math_fonts](resources/math_fonts/) | 数学字体的独立测试文件及排版效果对照 |
@@ -58,11 +58,13 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 ### 字体检查与安装
 
-[文档类](scutthesis.cls)使用 SimSun、SimHei、KaiTi_GB2312、FangSong_GB2312 和 Times New Roman。请使用有权使用的字体。Windows 可右键安装缺少的中文字体，Linux 可将字体复制到 `~/.local/share/fonts/` 后运行 `fc-cache -f`。
+[文档类](scutthesis.cls)使用 SimSun、SimHei、KaiTi_GB2312、FangSong_GB2312 和 Times New Roman。请使用有权使用的字体。
 
-macOS 可在项目根目录运行 `./resources/fonts/install_fonts.command --check` 检查字体。双击脚本可安装缺少的中文字体，已有同名文件不会被覆盖。安装后请重启编辑器。
+- **Windows 10（1809 及以上）和 Windows 11**：在项目根目录用 PowerShell 运行 `.\resources\fonts\install_fonts.bat --check` 仅检查字体。双击 [install_fonts.bat](resources/fonts/install_fonts.bat) 可为当前用户安装缺少的中文字体，无需管理员权限。启动器仅为本次 PowerShell 进程指定 `RemoteSigned`，不会永久修改执行策略。脚本不会覆盖同名文件或注册项。安装后请注销并重新登录，再运行检查命令。若系统策略禁止运行 PowerShell 脚本，可右键单击缺少的字体文件，选择“安装”。请选用 `楷体_GB2312.ttf`，普通楷体 `simkai.ttf` 无法替代它。
+- **macOS**：在项目根目录运行 `./resources/fonts/install_fonts.command --check` 仅检查字体。双击 [install_fonts.command](resources/fonts/install_fonts.command) 可安装缺少的中文字体，已有同名文件不会被覆盖。安装后请重启编辑器。
+- **Linux**：将缺少的中文字体复制到 `~/.local/share/fonts/` 后运行 `fc-cache -f`。
 
-Times New Roman 请使用系统提供或自行授权安装的版本。原仓库同名文件的字体族为 Caribbean Island，现仅在 `resources/fonts/legacy/` 中保留以兼容原有 CI 环境。请勿将其作为 Times New Roman 安装。
+Windows 和 macOS 通常已提供 Times New Roman，两个安装脚本均只检查该字体。若系统缺少该字体，请通过授权渠道安装。原仓库同名文件的字体族为 Caribbean Island，现仅在 `resources/fonts/legacy/` 中保留以兼容原有 CI 环境。请勿将其作为 Times New Roman 安装。
 
 ## 快速使用
 
