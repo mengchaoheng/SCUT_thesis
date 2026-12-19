@@ -32,7 +32,19 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 ## 模板资源
 
-[研究生院学位申请通用文件](https://www2.scut.edu.cn/graduate/xwsq/list2.htm)提供[撰写规范（2022 年 11 月修订）](resources/guidelines/华南理工大学研究生学位论文撰写规范（2022年11月修订）.doc)、[单盲评审模板](resources/guidelines/单盲评审学位论文模板.docx)和[双盲评审模板](resources/guidelines/双盲评审学位论文模板.docx)。提交前请核对研究生院及所在学院的最新要求。
+### 学校文件来源
+
+[`resources/guidelines/`](resources/guidelines/) 下的三份文件均下载自[华南理工大学研究生院官网「学位申请通用文件」栏目](https://www2.scut.edu.cn/graduate/xwsq/list2.htm)，官网发布日期均为 2022 年 11 月 22 日。仓库仅统一了文件名，保留了附件原文。
+
+| 仓库文件 | 官方来源 |
+| --- | --- |
+| [华南理工大学研究生学位论文撰写规范（2022 年 11 月修订）](resources/guidelines/华南理工大学研究生学位论文撰写规范（2022年11月修订）.doc) | [研究生院发布页](https://www2.scut.edu.cn/graduate/2022/0223/c15624a460943/page.htm) |
+| [单盲评审学位论文模板](resources/guidelines/单盲评审学位论文模板.docx) | [官网下载（DOCX）](https://www2.scut.edu.cn/_upload/article/files/f0/3b/de68d4924975ad748399d6d82b25/4af06bd1-5af7-42cf-a030-88c12b7518ef.docx) |
+| [双盲评审学位论文模板](resources/guidelines/双盲评审学位论文模板.docx) | [官网下载（DOCX）](https://www2.scut.edu.cn/_upload/article/files/f8/60/c98e12a0461da0d33717cc242924/60890606-48ab-4ee4-994a-a9cc0111a5e5.docx) |
+
+旧版文件保存在 [archive/](resources/guidelines/archive/)，仅供对照。提交论文前请核对研究生院及所在学院的最新要求。
+
+### 资源目录
 
 | 目录 | 内容与用途 |
 | --- | --- |
