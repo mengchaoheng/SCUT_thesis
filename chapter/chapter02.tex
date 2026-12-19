@@ -59,14 +59,14 @@ document环境当中的内容是文档正文：
 \end{lstlisting}
 其中$\%$之后的内容为注释，...表示省略其他代码，仅保留论文内容主体部分。\textbackslash{}include\{xxx\}指令用于包含xxx.tex文件的内容，各章节的内容主要在xxx.tex中保存。在\textbackslash{}documentclass 和\textbackslash{}begin\{document\} 之间的位置称为导言区。在导言区中一般会使用\textbackslash{}usepackage 调用宏包，以及会进行对文档的全局设置。本模板的导言区除调用所需的宏包外，还进行了页眉页脚的设置。有的模板会把所有调用宏包的指令放到一个.sty宏包文件中，页面的设置放在文档类文件.cls文件中。因本人时间有限，就不做整理，欢迎有志之士加入完善。使用本模板并不需要了解导言区的指令，在需要时额外添加即可（要注意宏包冲突）。特别地，\textbackslash{}includeonly\{xxx\}指令用于使文档仅编译xxx.tex文件的内容，这就是分章节包含（include）的好处，可大大减少编译时间。
 
-将封面打印保存为 thesis\_cover.pdf 文件，硕士使用master\_cover.docx ，博士使用 doctor\_cover.doc 。如果有更新版本的封面，可自行替换。文档类默认是博士论文，下面指令将控制添加封面与否：
+在 \path{cover_file/templates/} 下按学位类型选择 Word 模板，填写后将同名 PDF 导出到 \path{cover_file/local/}。在主文件开头的硕士、博士两组声明中只启用一行。以正式电子版为例，硕士和博士分别使用以下两行中的一行：
 \begin{lstlisting}
-\documentclass[unicode,master,pdfcover]{scutthesis}	% 使用pdf文件封面的 硕士模板
-\documentclass[unicode,master]{scutthesis}	% 不使用pdf文件封面的 硕士模板
-\documentclass[unicode,pdfcover]{scutthesis}	% 使用pdf文件封面的博士模板
-\documentclass[unicode]{scutthesis}	% 不使用pdf文件封面的博士模板
+\documentclass[unicode,master,formalcover]{scutthesis}
+\documentclass[unicode,formalcover]{scutthesis}
 \end{lstlisting}
-不使用thesis\_cover.pdf 文件指定的封面时，将使用草稿封面。草稿封面也可以减少编译时间，因此可以在最终提交论文时再使用论文封面。草稿封面用以下指令设置：
+根据《华南理工大学研究生学位论文撰写规范》（2022 年 11 月修订）第 5.2 节第（2）项，电子版全文应合并为一个 PDF，且不应有空白页。第 2.1.2 节要求封面部分单面印刷，从中文摘要开始双面印刷。因此，电子归档模式连续插入 formal.pdf 的四页，打印模式 printcover 在每页后补一页空白。两种模式使用同一份四页文件。单盲和双盲送审分别使用 single.pdf 和 double.pdf，送审前请核查匿名信息。
+
+选择内置草稿封面时，无需准备 PDF。草稿封面用以下指令设置：
 \begin{lstlisting}
 %%%%%%%%%%%%%草稿封面设置%%%%%%%%%%%%%	
 \title{LaTeX模板}	

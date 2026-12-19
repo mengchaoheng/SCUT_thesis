@@ -108,9 +108,24 @@ Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthes
 - **TeXstudio** 可继续使用原有编译流程。在 `Options → Configure TeXstudio → Build` 中选择 XeLaTeX 和 Biber，按模板说明书 `scutthesis.pdf` 图 2-1 配置构建命令。直接调用 XeLaTeX 时不会读取 `.latexmkrc`。
 - **Overleaf** 可直接使用 [在线模板](https://www.overleaf.com/latex/templates/scut-thesis/bgybznvkjdfx)，也可以下载 [overleaf 分支](https://github.com/mengchaoheng/SCUT_thesis/tree/overleaf) 的 ZIP 文件后导入。将编译器设为 XeLaTeX。
 
-> **Note:** 封面需要用微软的word打开另存为pdf，不能使用wps（暂时不明原因报错）。
+### 正式封面与送审封面
 
-> **Note:** 如果有更新版本的封面，可自行替换。建议每届毕业生都到官网下载最新封面，替换`cover_file`中的内容，防止学校改建校年份引起校徽的变化。建校年份还能改这点我是非常意外的。
+默认使用内置草稿封面。已安装桌面版 Microsoft Word 时，双击 [macOS 脚本](cover_file/export_cover.command) 或 [Windows 脚本](cover_file/export_cover.bat)，按学位类型复制模板。填写、保存并关闭文档后再次运行脚本，选择要导出的版本。
+
+也可以在 [封面模板](cover_file/templates/) 中按学位类型选一份 Word 文件，填写后将同名 PDF 导出至 `cover_file/local/`。在 [scutthesis.tex](scutthesis.tex) 开头找到硕士或博士组，两组合计只启用一行。页眉和 PDF 主题随学位自动切换。
+
+| 版本 | Word → PDF | 文档类选项 |
+| --- | --- | --- |
+| 单盲送审 | `single.docx` → `single.pdf` | `singleblindcover` |
+| 双盲送审 | `double.docx` → `double.pdf` | `doubleblindcover` |
+| 正式电子版 | `formal.docx` → `formal.pdf` | `formalcover` |
+| 双面打印版 | 复用四页 `formal.pdf` | `printcover` |
+
+[研究生院《华南理工大学研究生学位论文撰写规范》（2022 年 11 月修订）](https://www2.scut.edu.cn/graduate/2022/0223/c15624a460943/page.htm)第 5.2 节第（2）项要求电子版全文合并为一个 PDF，且不留空白页。第 2.1.2 节要求封面部分单面印刷，从中文摘要开始双面印刷。两种模式共用一份四页文件，只有 `printcover` 自动在每页后补一张空白页。
+
+正式版由四份学校附件组成。以学术型硕士为例，中文封面、英文内封、提名页、声明与授权书依次取自附件 7、12、13、14。其他学位类型及各页填写要求见[正式版的逐页来源与构造](cover_file/README.md#正式版的逐页来源与构造)。
+
+单盲和双盲版按[研究生院发布的评审模板](https://www2.scut.edu.cn/graduate/xwsq/list2.htm)整理。送审选项只切换封面，请另行核查正文与 PDF 属性中的身份信息。详见[各版本依据和导出步骤](cover_file/README.md)。
 
 > **Note:** 本模板会根据大家的反馈一直更新，我尽量使用保守的策略进行更新，比较大的改动先以注释的形式放在文件里供大家选用，防止弄巧成拙。若每次改了模板，大家下载新模板后直接替换自己的章节文件即可（此时是在一份新的文件夹继续自己的论文）。这是暴力做法，简单便捷。若git高手，应该知道如何操作。我个人的习惯是：fork本模板后clone到本地，新建自己的分支写论文，然后添加本库为上游远程分支，每次本库更新后拉取合并即可。但是对于文件移动等操作，git会认为我们删除了文件再添加文件，合并也不好操作（要解决复杂的冲突）。所以，还是暴力做法好。
 

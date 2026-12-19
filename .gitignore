@@ -25,3 +25,7 @@
 *.hd
 .DS_Store
 /build/
+
+# Office temporary lock files
+~$*
+/cover_file/local/

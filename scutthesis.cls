@@ -23,13 +23,21 @@
 %% import global options
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newif\ifmasterdegree\masterdegreefalse %默认为doctor
-\newif\ifpdfcover\pdfcoverfalse
-\newif\ifblindcover\blindcoverfalse
 \newif\ifchapterx\chapterxfalse
 
 \DeclareOption{master}{\masterdegreetrue}
-\DeclareOption{pdfcover}{\pdfcovertrue} %using pdfcover,TOdo
-\DeclareOption{blindcover}{\blindcovertrue}
+% Cover sources are mutually exclusive. Degree selection stays independent.
+\newcommand*{\scut@cover}{}
+\newcommand{\scut@selectcover}[1]{%
+  \ifx\scut@cover\@empty
+    \def\scut@cover{#1}%
+  \else
+    \ClassError{scutthesis}{Conflicting cover options}{Select only one cover option.}%
+  \fi}
+\DeclareOption{formalcover}{\scut@selectcover{\scut@fourpages{-}}}
+\DeclareOption{printcover}{\scut@selectcover{\scut@fourpages{1,{},2,{},3,{},4,{}}}}
+\DeclareOption{singleblindcover}{\scut@selectcover{\scut@coverpdf{-}{local/single.pdf}}}
+\DeclareOption{doubleblindcover}{\scut@selectcover{\scut@coverpdf{-}{local/double.pdf}}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax %revised by Quansheng Guan \ProcessOptions
 \LoadClass[12pt,a4paper,openany]{book}
@@ -432,39 +440,50 @@
 \AtEndDocument{}
 
 %------------------
-\renewcommand{\maketitle}{% called outside
-  \ifblindcover
-    %% blind review cover from pdf file
-    \includepdf[pages=-]{cover_file/blind_cover.pdf}
+% Check the page count before print mode can silently drop overflow pages.
+\newcommand{\scut@fourpages}[1]{%
+  \IfFileExists{cover_file/local/formal.pdf}{%
+    \ifnum\XeTeXpdfpagecount "cover_file/local/formal.pdf" =4\relax
+      \scut@coverpdf{#1}{local/formal.pdf}%
+    \else
+      \ClassError{scutthesis}{Expected exactly four pages in formal.pdf}{%
+        Check Word pagination and remove blank pages before export.}%
+    \fi
+  }{\scut@coverpdf{#1}{local/formal.pdf}}}
+% Resolve all cover paths relative to cover_file, including local overrides.
+\newcommand{\scut@coverpdf}[2]{%
+  \IfFileExists{cover_file/#2}{%
+    \includepdf[pages={#1}]{cover_file/#2}%
+  }{%
+    \ClassError{scutthesis}{Missing cover PDF: cover_file/#2}{%
+      Export the required PDF or check the selected cover option.\MessageBreak
+      See cover_file/README.md for file names and page selection.}}}
+\renewcommand{\maketitle}{%
+  \ifx\scut@cover\@empty
+    \begin{titlepage}
+    \raggedleft
+    \null
+    \vskip 4em
+
+    \bigskip
+    \centerline{\songti\erhao  {\thesissubject} }
+    \vskip 4em
+
+    \bigskip
+    \centerline{\heiti\yihao  {\@title} }
+    \vskip 2em
+
+    \bigskip
+    \centerline{\songti\erhao   {\@author} }
+    \bigskip
+    \centerline{\songti\erhao   {\@supervisor} }
+
+    \vfill
+    \centerline{\songti\normalsize{\@institute}}
+    \centerline{\songti\normalsize{\@date}}
+    \end{titlepage}
   \else
-	  \ifpdfcover
-	    %%coverpage from pdf file
-	    \includepdf[pages={1-5,{},7-8}]{cover_file/thesis_cover.pdf}
-	  \else
-	    %%buildin coverpage
-	    \begin{titlepage}
-	    \raggedleft
-	    \null
-	    \vskip 4em
-	
-	    \bigskip
-	    \centerline{\songti\erhao  {\thesissubject} }
-	    \vskip 4em
-	
-	    \bigskip
-	    \centerline{\heiti\yihao  {\@title} }
-	    \vskip 2em
-	
-	    \bigskip
-	    \centerline{\songti\erhao   {\@author} }
-	    \bigskip
-	    \centerline{\songti\erhao   {\@supervisor} }
-	
-	    \vfill
-	    \centerline{\songti\normalsize{\@institute}}
-	    \centerline{\songti\normalsize{\@date}}
-	    \end{titlepage}
-	  \fi
+    \scut@cover
   \fi
 }
 %%摘要分中英文页，而且有两者排版方式：

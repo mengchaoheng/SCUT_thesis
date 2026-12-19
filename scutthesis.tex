@@ -1,9 +1,22 @@
-% 注：1. pdfcover的内容根据学校要求自定义（参考cover_file文件夹）。2. 这里代码写得不是很完备，第二个参数只影响封面，其他内容如页眉不受影响。还需在下面代码进一步调整。这里还需完善。为简单期间，下面三个选项供选择：
-% \PassOptionsToPackage{draft}{graphicx} 这句可以不显示图片，只显示占位符，从而加速编译且减小pdf体积
-\documentclass[unicode,master]{scutthesis} % 硕士草稿封面，使用正式封面时注释该行
-% \documentclass[unicode]{scutthesis} %  博士草稿封面，使用正式封面时注释该行
-% \documentclass[unicode,blindcover]{scutthesis} %  盲审封面，使用正式封面时注释该行
-% \documentclass[unicode,pdfcover]{scutthesis} %   论文正式封面（不使用选项来区分硕博士，而是大家制作自己的封面文件thesis_cover.pdf，盲审时删除必要的封面内容即可），使用草稿封面时注释该行
+% 在硕士、博士两组中合计只启用一行。切换时先注释当前行，再取消目标行的注释。
+% 将对应学位的封面 PDF 放入 cover_file/local/。页眉和 PDF 主题随学位自动切换。
+% 依据《华南理工大学研究生学位论文撰写规范》（2022 年 11 月修订）第 2.1.2、5.2 节。
+% 电子归档不留空白页，双面打印时封面部分单面印刷。原文与送审模板见 cover_file/README.md。
+% \PassOptionsToPackage{draft}{graphicx} % 只显示图片占位符
+
+% ===== 硕士 =====
+\documentclass[unicode,master]{scutthesis}                   % 草稿，无需 PDF
+% \documentclass[unicode,master,singleblindcover]{scutthesis} % 单盲送审  single.pdf
+% \documentclass[unicode,master,doubleblindcover]{scutthesis} % 双盲送审  double.pdf
+% \documentclass[unicode,master,formalcover]{scutthesis}      % 电子归档  formal.pdf
+% \documentclass[unicode,master,printcover]{scutthesis}       % 双面打印  formal.pdf
+
+% ===== 博士 =====
+% \documentclass[unicode]{scutthesis}                        % 草稿，无需 PDF
+% \documentclass[unicode,singleblindcover]{scutthesis}        % 单盲送审  single.pdf
+% \documentclass[unicode,doubleblindcover]{scutthesis}        % 双盲送审  double.pdf
+% \documentclass[unicode,formalcover]{scutthesis}             % 电子归档  formal.pdf
+% \documentclass[unicode,printcover]{scutthesis}              % 双面打印  formal.pdf
 
 \usepackage{array,longtable,graphicx} 
 \usepackage{anyfontsize} %消除字体警告
@@ -29,7 +42,8 @@
 \fancyhead[LE]{}
 \fancyhead[LO]{}
 \fancyhead[CO]{\headfont{\leftmark}}
-\fancyhead[CE]{\headfont{华南理工大学硕士学位论文}}% 博士自行修改
+% \thesissubject 定义在 scutthesis.cls 中。启用 master 时偶数页页眉显示“华南理工大学硕士学位论文”，否则显示“华南理工大学博士学位论文”。
+\fancyhead[CE]{\headfont{\thesissubject}}
 \renewcommand{\headrulewidth}{1.5pt}
 \renewcommand{\footrulewidth}{0pt}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -37,7 +51,7 @@
 %  \hypersetup{...}主要影响生成的 PDF 文件的元数据（PDF属性）和超链接样式，不会影响论文正文内容的显示。
 \hypersetup{pdftitle={LaTeX模板使用说明},
 	pdfauthor={姓名}, % 可能会泄露作者信息，盲审时请注意
-	pdfsubject={华南理工大学硕士学位论文}, % 博士自行修改
+	pdfsubject={\thesissubject}, % PDF 属性中的“主题”与偶数页页眉共用同一宏，切换学位时自动更新。
 	pdfkeywords={PDF关键字1;PDF关键字2},
 %%		linkcolor=black, anchorcolor=black, citecolor=black, filecolor=black, menucolor=black, urlcolor=black, pdfstartview=FitH}% 黑白，提交版
 	linkcolor=blue, anchorcolor=black, citecolor=red, filecolor=magenta, menucolor=red, urlcolor=magenta, pdfstartview=FitH}% 彩色
