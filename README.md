@@ -26,7 +26,7 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 模板已提供 [VS Code 项目配置](.vscode/settings.json)，无需将配置复制到用户设置。已有用户可保留其他项目需要的全局设置。更多使用经验见 [VS Code 配置讨论](https://github.com/mengchaoheng/SCUT_thesis/discussions/6)。
 
-使用之前可先阅读本文模板编译后生成的使用说明[scutthesis.pdf](https://github.com/mengchaoheng/SCUT_thesis/blob/master/scutthesis.pdf)文件、并有选择性地阅读[《一份（不太）简短的LATEX 2ε 介绍》](https://github.com/CTeX-org/lshort-zh-cn.git) 入门。还可以阅读[教程目录](settings_files/tutorials/)里的`scutthesis说明.pdf`文件，这是旧模板的文件，可以参考旧模板的东西。
+使用之前可先阅读本文模板编译后生成的使用说明[scutthesis.pdf](https://github.com/mengchaoheng/SCUT_thesis/blob/master/scutthesis.pdf)文件、并有选择性地阅读[《一份（不太）简短的LATEX 2ε 介绍》](https://github.com/CTeX-org/lshort-zh-cn.git) 入门。还可以阅读[教程目录](resources/tutorials/)里的`scutthesis说明.pdf`文件，这是旧模板的文件，可以参考旧模板的东西。
 
 本地编译请安装 [TeX Live](https://www.tug.org/texlive/)（macOS 可安装 MacTeX），确保终端能找到 `latexmk`、`xelatex` 和 `biber`。使用 Overleaf 无需本地安装。
 
@@ -108,7 +108,7 @@ Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthes
 
 > **Note:** 维基百科：BibTeX is both a bibliographic flat-file database file format and a software program for processing these files to produce lists of references (citations). The BibTeX file format is a widely used standard with broad support by reference management software.
 
-本模板最主要的改动是参考文献使用BibLaTeX（Biber）包，而不是原来的BibTeX（仍然使用这种格式，但不再使用这种软件/程序），因此不再需要.bst文件。具体词汇含义可查看百科词条[BibTeX](https://en.wikipedia.org/wiki/BibTeX)和[Biber](https://en.wikipedia.org/wiki/Biber_(LaTeX))。在这项改动之后，参考文献部分的格式符合国标gb7714-2015，当然要注意进行适当的设置，因为根据学校的论文撰写规范，有的信息是不需要显示在参考文献著录里的。每年都有同学提问为什么参考文献的显示和学校发布的撰写规范有一点点不同，详情到issue和讨论区查看，但简而言之，目前的默认设置是可以用的，已经连续用了那么多届都没问题。感兴趣的同学可以查看biblatex包的[使用说明](settings_files/package_docs/biblatex-gb7714-2015.pdf)，[宏包文档](settings_files/package_docs/)文件夹还有其他包的使用说明。而大部分同学不需要关心这些。
+本模板最主要的改动是参考文献使用BibLaTeX（Biber）包，而不是原来的BibTeX（仍然使用这种格式，但不再使用这种软件/程序），因此不再需要.bst文件。具体词汇含义可查看百科词条[BibTeX](https://en.wikipedia.org/wiki/BibTeX)和[Biber](https://en.wikipedia.org/wiki/Biber_(LaTeX))。在这项改动之后，参考文献部分的格式符合国标gb7714-2015，当然要注意进行适当的设置，因为根据学校的论文撰写规范，有的信息是不需要显示在参考文献著录里的。每年都有同学提问为什么参考文献的显示和学校发布的撰写规范有一点点不同，详情到issue和讨论区查看，但简而言之，目前的默认设置是可以用的，已经连续用了那么多届都没问题。感兴趣的同学可以查看biblatex包的[使用说明](resources/package_docs/biblatex-gb7714-2015.pdf)，[宏包文档](resources/package_docs/)文件夹还有其他包的使用说明。而大部分同学不需要关心这些。
 
 
 > **Note:** 由于有一些数据信息是不需要在参考文献列表中显示，所以复制或从文献管理软件导出文献的元数据时，记得只选择必要的数据而剔除冗余的数据。虽然多出的信息有时候更好看，送审和学校审核也可能可以顺利通过，但为了避免麻烦，最好去除doi等多余信息。
@@ -117,7 +117,7 @@ Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthes
 
 ## 常见报错解决思路：
 
-编译时如果提示缺乏字体，请安装[settings_files](https://github.com/mengchaoheng/SCUT_thesis/tree/master/settings_files)里面的字体（win右键安装即可；mac参考官方字体安装教程；linux下类似，需要自行百度）。此外，目前遇到的导致错误的原因大都是以下三种：
+编译时如果提示缺乏字体，请安装[resources/fonts](resources/fonts/)里面的字体（win右键安装即可；mac参考官方字体安装教程；linux下类似，需要自行百度）。此外，目前遇到的导致错误的原因大都是以下三种：
 
 1.语法错误，这种借助百度、谷歌很容易解决，按照latex的规范去写就好。
 
