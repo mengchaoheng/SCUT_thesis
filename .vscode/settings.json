@@ -1,4 +1,7 @@
 {
+    "editor.unicodeHighlight.allowedLocales": {
+        "zh-hans": true
+    },
     "latex-workshop.latex.outDir": "%DIR%",
     "latex-workshop.latex.auxDir": "%DIR%/build",
     "latex-workshop.latex.autoBuild.run": "onSave",
