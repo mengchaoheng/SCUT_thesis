@@ -110,9 +110,16 @@ Windows 下双击 `clean.bat`，或在模板根目录运行 `latexmk -c scutthes
 
 ### 正式封面与送审封面
 
-默认使用内置草稿封面。已安装桌面版 Microsoft Word 时，双击 [macOS 脚本](cover_file/export_cover.command) 或 [Windows 脚本](cover_file/export_cover.bat)，按学位类型复制模板。填写、保存并关闭文档后再次运行脚本，选择要导出的版本。
+> [!WARNING]
+> 本项目于 2026 年依据[华南理工大学研究生院公布的资料](https://www2.scut.edu.cn/graduate/xwsq/list2.htm)整理并更新了封面模板。整理过程中难免有疏漏，尚未逐一验证各类学位的实际送审和归档流程，请谨慎使用。
+>
+> **正式提交前，请务必对照研究生院和所在学院的最新要求，反复核对封面内容及最终 PDF。** 如发现问题，欢迎在 [GitHub Issues](https://github.com/mengchaoheng/SCUT_thesis/issues) 反馈。
 
-也可以在 [封面模板](cover_file/templates/) 中按学位类型选一份 Word 文件，填写后将同名 PDF 导出至 `cover_file/local/`。在 [scutthesis.tex](scutthesis.tex) 开头找到硕士或博士组，两组合计只启用一行。页眉和 PDF 主题随学位自动切换。
+默认使用内置草稿封面，无需准备 PDF。正式提交或送审时，只需准备当前版本的封面。LaTeX 直接读取 PDF，编译环境无需安装 Word。
+
+1. 在 [封面模板](cover_file/templates/) 中选择对应的学位类型。在 `cover_file/` 下新建 `local/` 文件夹，将所需的 Word 模板复制到这里，保留原件。
+2. 填写副本，在 Word 中选择“另存为”或“导出”，将格式设为 PDF，按下表保存到 `cover_file/local/`。也可以使用自行制作的 PDF，文件名和页序须符合下表及[封面制作说明](cover_file/README.md)。
+3. 在 [scutthesis.tex](scutthesis.tex) 开头找到硕士或博士组，注释掉原来的草稿声明，取消目标行开头的 `%`。两组合计只启用一行，重新编译后检查封面和摘要首页。
 
 | 版本 | Word → PDF | 文档类选项 |
 | --- | --- | --- |

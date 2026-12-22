@@ -1,5 +1,8 @@
 % 在硕士、博士两组中合计只启用一行。切换时先注释当前行，再取消目标行的注释。
-% 将对应学位的封面 PDF 放入 cover_file/local/。页眉和 PDF 主题随学位自动切换。
+% 草稿无需 PDF。送审或归档时，从 cover_file/templates/ 复制对应学位的 Word 模板，
+% 填写后手动导出到 cover_file/local/。只需准备所选版本的 PDF，也可使用自制封面。
+% 单盲 single.pdf、双盲 double.pdf 均插入全部页面（硕士 1 页，博士 2 页）。
+% 电子版与打印版共用 formal.pdf（4 页，不含空白页），printcover 自动补齐空白背面。
 % 依据《华南理工大学研究生学位论文撰写规范》（2022 年 11 月修订）第 2.1.2、5.2 节。
 % 电子归档不留空白页，双面打印时封面部分单面印刷。原文与送审模板见 cover_file/README.md。
 % \PassOptionsToPackage{draft}{graphicx} % 只显示图片占位符
