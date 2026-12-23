@@ -14,7 +14,7 @@ $fonts = [ordered]@{
 }
 
 # Use physical faces only, excluding bold or italic synthesized by Windows.
-$english = [Globalization.CultureInfo]::GetCultureInfo('en-US')
+$english = [Windows.Markup.XmlLanguage]::GetLanguage('en-US')
 $installed = foreach ($family in [Windows.Media.Fonts]::SystemFontFamilies) {
     $familyName = $family.FamilyNames[$english]
     if ($familyName -notin @('SimSun', 'SimHei', 'Times New Roman')) { continue }
