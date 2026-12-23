@@ -50,7 +50,7 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 | --- | --- |
 | [guidelines](resources/guidelines/) | 学校原始文件，旧版资料存放在 `archive/`。编译时使用的封面仍放在 [cover_file](cover_file/) |
 | [standards](resources/standards/) | 模板采用的 GB/T 7714—2015 参考文献著录规则 |
-| [fonts](resources/fonts/) | 中文字体和 Windows、macOS 安装脚本 |
+| [fonts](resources/fonts/) | 中西文字体及 Windows、macOS、Linux 安装脚本 |
 | [tutorials](resources/tutorials/) | LaTeX 中英文入门教程和旧版模板说明 |
 | [package_docs](resources/package_docs/) | 参考文献、列表和标题等宏包文档 |
 | [math_fonts](resources/math_fonts/) | 数学字体的独立测试文件及排版效果对照 |
@@ -58,13 +58,17 @@ latex和office在写论文、写slides时只是不同的工具，就像是两把
 
 ### 字体检查与安装
 
-[文档类](scutthesis.cls)使用 SimSun、SimHei、KaiTi_GB2312、FangSong_GB2312 和 Times New Roman。请使用有权使用的字体。
+[文档类](scutthesis.cls)使用宋体（SimSun）排版中文正文，使用黑体（SimHei）排版各级标题。正文中的西文字母和数字使用 Times New Roman，数学公式沿用 TeX Live 提供的默认数学字体。
 
-- **Windows 10（1809 及以上）和 Windows 11**：在项目根目录用 PowerShell 运行 `.\resources\fonts\install_fonts.bat --check` 仅检查字体。双击 [install_fonts.bat](resources/fonts/install_fonts.bat) 可为当前用户安装缺少的中文字体，无需管理员权限。启动器仅为本次 PowerShell 进程指定 `RemoteSigned`，不会永久修改执行策略。脚本不会覆盖同名文件或注册项。安装后请注销并重新登录，再运行检查命令。若系统策略禁止运行 PowerShell 脚本，可右键单击缺少的字体文件，选择“安装”。请选用 `楷体_GB2312.ttf`，普通楷体 `simkai.ttf` 无法替代它。
-- **macOS**：在项目根目录运行 `./resources/fonts/install_fonts.command --check` 仅检查字体。双击 [install_fonts.command](resources/fonts/install_fonts.command) 可安装缺少的中文字体，已有同名文件不会被覆盖。安装后请重启编辑器。
-- **Linux**：将缺少的中文字体复制到 `~/.local/share/fonts/` 后运行 `fc-cache -f`。
+安装脚本先检查系统中的字体，分别检查 Times New Roman 的常规、粗体、斜体和粗斜体。仅在缺失时才从 `resources/fonts/` 安装对应文件，已有字体不会被替换。请确保有权使用相关字体。
 
-Windows 和 macOS 通常已提供 Times New Roman，两个安装脚本均只检查该字体。若系统缺少该字体，请通过授权渠道安装。原仓库同名文件的字体族为 Caribbean Island，现仅在 `resources/fonts/legacy/` 中保留以兼容原有 CI 环境。请勿将其作为 Times New Roman 安装。
+- **Windows 10（1809 及以上）和 Windows 11**：在项目根目录用 PowerShell 运行 `.\resources\fonts\install_fonts_windows.bat --check` 仅检查字体。双击 [install_fonts_windows.bat](resources/fonts/install_fonts_windows.bat) 可为当前用户安装缺少的字体，无需管理员权限。启动器仅为本次 PowerShell 进程指定 `RemoteSigned`，不会永久修改执行策略。脚本不会覆盖同名文件或注册项。安装后请注销并重新登录，再运行检查命令。若系统策略禁止运行 PowerShell 脚本，可右键单击缺少的字体文件，选择“安装”。
+- **macOS**：脚本通过系统自带的 `osascript` 运行 JavaScript for Automation（JXA），调用 AppKit 检查字体，无需安装 Node.js。在项目根目录运行 `./resources/fonts/install_fonts_macos.command --check` 仅检查字体。双击 [install_fonts_macos.command](resources/fonts/install_fonts_macos.command) 可安装缺少的字体，已有同名文件不会被覆盖。安装后请重启编辑器。
+- **Linux**：需要 Fontconfig。在项目根目录运行 `bash resources/fonts/install_fonts_macos_linux.sh --check` 检查字体，去掉 `--check` 即可为当前用户安装缺少的字体并刷新缓存。
+
+Times New Roman 2.82 的四个文件来自[维护者提供的测试包](https://github.com/user-attachments/files/36701407/Times-New-Roman-fonts.zip)，原始安装包为 [times32.exe](https://sourceforge.net/projects/corefonts/files/the%20fonts/final/times32.exe/download)。请参阅[字体许可协议](https://corefonts.sourceforge.net/eula.htm)。
+
+旧稿若使用 `\kaiti` 或 `\fangsong`，请在导言区自行配置相应字体和命令。
 
 ## 快速使用
 

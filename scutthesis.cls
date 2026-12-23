@@ -104,24 +104,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \setCJKfamilyfont{song}{SimSun}
 \setCJKfamilyfont{hei}{SimHei}
-\setCJKfamilyfont{kai}{KaiTi_GB2312}
-\setCJKfamilyfont{fang}{FangSong_GB2312}
-%------------for mac----------------
-%\setCJKmainfont{STSong}%衬线字体 
-%\setCJKsansfont{STHeitiSC-Light}%serif是有衬线字体sans serif无衬线字体。
-%\setCJKmonofont{STFangsong}%中文等宽字体
-%
-%
-%\setCJKfamilyfont{song}{STSong}
-%\setCJKfamilyfont{hei}{STHeitiSC-Light}
-%\setCJKfamilyfont{kai}{STKaitiSC-Regular}
-%\setCJKfamilyfont{fang}{STFangsong}
-%---------------------------------------------
 
 \newcommand{\songti}{\CJKfamily{song}}
 \newcommand{\heiti}{\CJKfamily{hei}}
-\newcommand{\kaiti}{\CJKfamily{kai}}
-\newcommand{\fangsong}{\CJKfamily{fang}}
 
 % 很多字体字号并没有使用。第一个参数指定字号，第二个参数为baselineskip默认=1.2倍字号(pt). 结合\linespread可以实现控制行距。
 % 但这里的设置暂时不清楚为什么，也暂时找不到其他方法。
