@@ -3,7 +3,7 @@
 强烈建议在使用公式、表格、定理环境时进行百度，没必要研究各种用法，只需要知道自己需要什么。因本人的论文所用表格较少，因而对表格不是很熟悉，本章对表格的介绍相应的较少。本章仅介绍本人在论文撰写过程中常用的环境以及参考文献设置。
 
 \section{图}
-图的导入需要提前准备好图片文件，最好是.png、.eps、.pdf或.jpg文件。另外，如果是从matlab导出图片文件，可使用print函数或手动导出，print函数的使用可参考ICGNC2020plot.m以及PlotToFileColorPDF.m文件等。手动导出（matlab的figure界面的“文件”->“导出设置”设置好大小、分辨率和线宽等然后点击“应用于图窗”）主要用于观察效果，可设置某种样式名称后保存该样式，下次使用时加载，具体可百度“matlab导出高清图片”。需要特别注意的是一定要1:1导入matlab生成的图片，并且图中文字设置好字体字号。否则缩放之后，图片的字号就变了，盲审老师一眼就能看出来字号不对，就很麻烦。这就是为什么要在matlab点击“应用于图窗“进行预览，观测效果后再1:1使用图片。
+图的导入需要提前准备好图片文件，最好是.png、.eps、.pdf或.jpg文件。另外，如果是从matlab导出图片文件，可使用print函数或手动导出，print函数的使用可参考 \path{resources/matlab_plots} 中的 ICGNC2020plot.m 和 PlotToFileColorPDF.m。手动导出（matlab的figure界面的“文件”->“导出设置”设置好大小、分辨率和线宽等然后点击“应用于图窗”）主要用于观察效果，可设置某种样式名称后保存该样式，下次使用时加载，具体可百度“matlab导出高清图片”。需要特别注意的是一定要1:1导入matlab生成的图片，并且图中文字设置好字体字号。否则缩放之后，图片的字号就变了，盲审老师一眼就能看出来字号不对，就很麻烦。这就是为什么要在matlab点击“应用于图窗“进行预览，观测效果后再1:1使用图片。
 
 使用如下代码放置独立成行的图片，效果如图\ref{one_DFUAV}所示
 \begin{lstlisting}
@@ -262,7 +262,7 @@ amsmath 宏包还直接提供了多种排版矩阵的环境，包括不带定界
 	x_{n1} & x_{n2} & \ldots & x_{nn}
    \end{bmatrix}
 \end{gather}	
-其中矩阵/向量加粗使用\textbackslash{}boldsymbol\{\}命令，bm宏包的\textbackslash{}bm\{\}命令和unicode-math包有兼容性问题，若使用unicode-math包，就不能使用bm包加粗，unicode-math的一些加粗命令比较特别（具体在math\_font文件夹的测试文件对比差异）。若不使用unicode-math，boldsymbol命令也没法加粗，则再考虑借助bm包。简而言之，公式加粗使用\textbackslash{}boldsymbol\{\}命令。另外还可以使用array环境排版矩阵，类似tabular环境，用$ \verb|\\|$ 和\& 用来分隔行和列，这里不再赘述。	
+其中矩阵/向量加粗使用\textbackslash{}boldsymbol\{\}命令，bm宏包的\textbackslash{}bm\{\}命令和unicode-math包有兼容性问题，若使用unicode-math包，就不能使用bm包加粗，unicode-math的一些加粗命令比较特别（具体在\path{resources/math_fonts} 文件夹的测试文件对比差异）。若不使用unicode-math，boldsymbol命令也没法加粗，则再考虑借助bm包。简而言之，公式加粗使用\textbackslash{}boldsymbol\{\}命令。另外还可以使用array环境排版矩阵，类似tabular环境，用$ \verb|\\|$ 和\& 用来分隔行和列，这里不再赘述。
 \begin{lstlisting}
 \begin{array }[外部对齐tcb]{列对齐lcr}
 	行列内容
@@ -271,7 +271,7 @@ amsmath 宏包还直接提供了多种排版矩阵的环境，包括不带定界
 
 另外注意排版分式时，有两种方法：\textbackslash{}frac或者\textbackslash{}dfrac，效果分别为$ \frac{1}{2} $和$ \dfrac{1}{2} $。以上介绍的数学环境中，空格可参考文献\parencite{_c}，例如常用\textbackslash{}quad。
 
-需要局部更改字号时，可以使用tutorial文件夹lshort-zh-cn.pdf的5.1节进行更改，如加\textbackslash{}small使得字号小一号。
+需要局部更改字号时，可以使用\path{resources/tutorials/lshort-zh-cn.pdf} 的第 5.1 节进行更改，如加\textbackslash{}small使得字号小一号。
 \section{定理}
 在scutthesis.cls文件的最后，已经用\textbackslash{}newtheorem命令定义了几种定理环境，包括：定义、假设、定理、结论、引理、公理、推论、性质等等，统称定理环境，关于\textbackslash{}newtheorem的用法，可参考\cite{_g,_c}或自行百度。要下面提供几个例子，在横线之间的深色区域是代码，效果在相应下方表示：
 \begin{lstlisting}

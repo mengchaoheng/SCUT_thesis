@@ -15,19 +15,15 @@ on:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
   build-on-texlive-latest:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     steps:
       - uses: actions/checkout@v3
       - name: Install fonts
-        run: |
-            mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
-            fc-cache -vf
+        run: bash resources/fonts/install_fonts_macos_linux.sh
+      - name: Check fonts
+        run: bash resources/fonts/install_fonts_macos_linux.sh --check
       - name: Build PDF
         run: |
             latexmk -synctex=1 -file-line-error -interaction=nonstopmode -xelatex scutthesis
@@ -37,12 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Install fonts
-        run: |
-            mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
-            fc-cache -vf
+        run: bash resources/fonts/install_fonts_macos_linux.sh
+      - name: Check fonts
+        run: bash resources/fonts/install_fonts_macos_linux.sh --check
       - name: Build PDF
         run: |
             latexmk -synctex=1 -file-line-error -interaction=nonstopmode -xelatex scutthesis
@@ -52,12 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Install fonts
-        run: |
-            mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
-            fc-cache -vf
+        run: bash resources/fonts/install_fonts_macos_linux.sh
+      - name: Check fonts
+        run: bash resources/fonts/install_fonts_macos_linux.sh --check
       - name: Build PDF
         run: |
             latexmk -synctex=1 -file-line-error -interaction=nonstopmode -xelatex scutthesis
@@ -67,12 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Install fonts
-        run: |
-            mkdir -p ~/.fonts
-            mv settings_files/FontFiles/simhei.ttf ~/.fonts
-            mv settings_files/FontFiles/simsun.ttc ~/.fonts
-            mv settings_files/FontFiles/Times-New-Roman.ttf ~/.fonts
-            fc-cache -vf
+        run: bash resources/fonts/install_fonts_macos_linux.sh
+      - name: Check fonts
+        run: bash resources/fonts/install_fonts_macos_linux.sh --check
       - name: Build PDF
         run: |
             latexmk -synctex=1 -file-line-error -interaction=nonstopmode -xelatex scutthesis

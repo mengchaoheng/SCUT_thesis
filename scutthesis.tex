@@ -1,9 +1,25 @@
-% 注：1. pdfcover的内容根据学校要求自定义（参考cover_file文件夹）。2. 这里代码写得不是很完备，第二个参数只影响封面，其他内容如页眉不受影响。还需在下面代码进一步调整。这里还需完善。为简单期间，下面三个选项供选择：
-% \PassOptionsToPackage{draft}{graphicx} 这句可以不显示图片，只显示占位符，从而加速编译且减小pdf体积
-\documentclass[unicode,master]{scutthesis} % 硕士草稿封面，使用正式封面时注释该行
-% \documentclass[unicode]{scutthesis} %  博士草稿封面，使用正式封面时注释该行
-% \documentclass[unicode,blindcover]{scutthesis} %  盲审封面，使用正式封面时注释该行
-% \documentclass[unicode,pdfcover]{scutthesis} %   论文正式封面（不使用选项来区分硕博士，而是大家制作自己的封面文件thesis_cover.pdf，盲审时删除必要的封面内容即可），使用草稿封面时注释该行
+% 在硕士、博士两组中合计只启用一行。切换时先注释当前行，再取消目标行的注释。
+% 草稿无需 PDF。送审或归档时，从 cover_file/templates/ 复制对应学位的 Word 模板，
+% 填写后手动导出到 cover_file/local/。只需准备所选版本的 PDF，也可使用自制封面。
+% 单盲 single.pdf、双盲 double.pdf 均插入全部页面（硕士 1 页，博士 2 页）。
+% 电子版与打印版共用 formal.pdf（4 页，不含空白页），printcover 自动补齐空白背面。
+% 依据《华南理工大学研究生学位论文撰写规范》（2022 年 11 月修订）第 2.1.2、5.2 节。
+% 电子归档不留空白页，双面打印时封面部分单面印刷。原文与送审模板见 cover_file/README.md。
+% \PassOptionsToPackage{draft}{graphicx} % 只显示图片占位符
+
+% ===== 硕士 =====
+\documentclass[unicode,master]{scutthesis}                   % 草稿，无需 PDF
+% \documentclass[unicode,master,singleblindcover]{scutthesis} % 单盲送审  single.pdf
+% \documentclass[unicode,master,doubleblindcover]{scutthesis} % 双盲送审  double.pdf
+% \documentclass[unicode,master,formalcover]{scutthesis}      % 电子归档  formal.pdf
+% \documentclass[unicode,master,printcover]{scutthesis}       % 双面打印  formal.pdf
+
+% ===== 博士 =====
+% \documentclass[unicode]{scutthesis}                        % 草稿，无需 PDF
+% \documentclass[unicode,singleblindcover]{scutthesis}        % 单盲送审  single.pdf
+% \documentclass[unicode,doubleblindcover]{scutthesis}        % 双盲送审  double.pdf
+% \documentclass[unicode,formalcover]{scutthesis}             % 电子归档  formal.pdf
+% \documentclass[unicode,printcover]{scutthesis}              % 双面打印  formal.pdf
 
 \usepackage{array,longtable,graphicx} 
 \usepackage{anyfontsize} %消除字体警告
@@ -29,7 +45,8 @@
 \fancyhead[LE]{}
 \fancyhead[LO]{}
 \fancyhead[CO]{\headfont{\leftmark}}
-\fancyhead[CE]{\headfont{华南理工大学硕士学位论文}}% 博士自行修改
+% \thesissubject 定义在 scutthesis.cls 中。启用 master 时偶数页页眉显示“华南理工大学硕士学位论文”，否则显示“华南理工大学博士学位论文”。
+\fancyhead[CE]{\headfont{\thesissubject}}
 \renewcommand{\headrulewidth}{1.5pt}
 \renewcommand{\footrulewidth}{0pt}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -37,7 +54,7 @@
 %  \hypersetup{...}主要影响生成的 PDF 文件的元数据（PDF属性）和超链接样式，不会影响论文正文内容的显示。
 \hypersetup{pdftitle={LaTeX模板使用说明},
 	pdfauthor={姓名}, % 可能会泄露作者信息，盲审时请注意
-	pdfsubject={华南理工大学硕士学位论文}, % 博士自行修改
+	pdfsubject={\thesissubject}, % PDF 属性中的“主题”与偶数页页眉共用同一宏，切换学位时自动更新。
 	pdfkeywords={PDF关键字1;PDF关键字2},
 %%		linkcolor=black, anchorcolor=black, citecolor=black, filecolor=black, menucolor=black, urlcolor=black, pdfstartview=FitH}% 黑白，提交版
 	linkcolor=blue, anchorcolor=black, citecolor=red, filecolor=magenta, menucolor=red, urlcolor=magenta, pdfstartview=FitH}% 彩色
@@ -58,8 +75,11 @@
 	\institute{华南理工大学}	
 	\date{2025年1月6日}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\maketitle	
+	% 封面不参与正文页码跳转，避免与正文第 1 页等页面共用 PDF 锚点。
+	\hypersetup{pageanchor=false}
+	\maketitle
 	\frontmatter	%此后为罗马数字页码，页面类型为plain
+	\hypersetup{pageanchor=true}
 	\include{chapter/abstract} % 中英文摘要
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% 目录、表格目录、插图目录这几个字本身的大纲级别是一级的，即和章名有相同的字号字体。目录表的内容通过titletoc宏包在。cls文件设置了。
@@ -94,7 +114,7 @@
 	\include{chapter/chapter02}%第二章
 	\include{chapter/chapter03}%第三章
 	\include{chapter/chapter04}
-	% \include{chapter/chapter05} % 新增公式字体设置，需要引入字体包unicode-math然后通过setmainfont设置不同字体（unicode-math包默认Latin Modern Math字体，而latex默认Computer Modern Math字体）， Computer Modern Math也是模板一直以来使用的字体。这里提供给需要更多字体的同学探索。模版的修改在scutthesis.cls文件82-85行。若希望探索各种常用数学符号的区别，直接编译math_font文件夹的各种测试文件。注意新的字体包unicode-math包下，加粗，花体等命令都有一定的改变，要适当替换一下。可以在测试文件做好测试再使用。
+	% \include{chapter/chapter05} % 新增公式字体设置，需要引入字体包unicode-math然后通过setmainfont设置不同字体（unicode-math包默认Latin Modern Math字体，而latex默认Computer Modern Math字体）， Computer Modern Math也是模板一直以来使用的字体。这里提供给需要更多字体的同学探索。模版的修改在scutthesis.cls文件82-85行。若希望探索各种常用数学符号的区别，直接编译resources/math_fonts 文件夹的各种测试文件。注意新的字体包unicode-math包下，加粗，花体等命令都有一定的改变，要适当替换一下。可以在测试文件做好测试再使用。
 	% 自行根据需要添加章节。注意要包含正确路径
 
 	\backmatter %章节不编号但页码继续
@@ -112,6 +132,8 @@
 	\addcontentsline{toc}{chapter}{参考文献}	%目录中添加参考文献
 	\printbibliography	% 参考文献著录
  	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% 附录重新使用章号 1、2 等，仅为 PDF 跳转目标加前缀，保留印刷编号。
+	\renewcommand*{\theHchapter}{appendix.\arabic{chapter}}
  	% 只有一个附录
 % 	\include{chapter/appendix}
  	% 有多个附录
